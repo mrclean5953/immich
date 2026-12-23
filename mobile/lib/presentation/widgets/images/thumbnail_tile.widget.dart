@@ -71,7 +71,9 @@ class _ThumbnailTileState extends ConsumerState<ThumbnailTile> with TickerProvid
       _hideIndicators = false;
     }
 
-    final overlays = asset == null ? const <Widget>[] : _overlays(asset, storageIndicator, stackCounts, backupOnlyPending);
+    final overlays = asset == null
+        ? const <Widget>[]
+        : _overlays(asset, storageIndicator, stackCounts, backupOnlyPending);
 
     return _SelectionFrame(
       vsync: this,
@@ -140,7 +142,12 @@ class _ThumbnailTileState extends ConsumerState<ThumbnailTile> with TickerProvid
     return context.isDarkTheme ? context.primaryColor.darken(amount: 0.4) : context.primaryColor.lighten(amount: 0.75);
   }
 
-  List<Widget> _overlays(BaseAsset asset, bool storageIndicator, Map<String, int>? stackCounts, bool backupOnlyPending) {
+  List<Widget> _overlays(
+    BaseAsset asset,
+    bool storageIndicator,
+    Map<String, int>? stackCounts,
+    bool backupOnlyPending,
+  ) {
     int? stackCount;
     if (stackCounts != null && asset is RemoteAsset && asset.stackId != null) {
       stackCount = stackCounts[asset.stackId];

@@ -574,8 +574,7 @@ class _SliverTimelineState extends ConsumerState<_SliverTimeline> with WidgetsBi
                             visible: _stickyVisible,
                             top: topPadding + 4,
                             groupBy:
-                                widget.groupBy ??
-                                ref.watch(appConfigProvider.select((c) => c.timeline.groupAssetsBy)),
+                                widget.groupBy ?? ref.watch(appConfigProvider.select((c) => c.timeline.groupAssetsBy)),
                           ),
                           if (isBottomWidgetVisible)
                             Positioned(

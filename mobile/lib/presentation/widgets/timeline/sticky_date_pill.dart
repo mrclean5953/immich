@@ -77,7 +77,10 @@ class StickyDatePill extends StatelessWidget {
                                 label,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: context.textTheme.labelLarge?.copyWith(fontSize: 13, fontWeight: FontWeight.w600),
+                                style: context.textTheme.labelLarge?.copyWith(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
